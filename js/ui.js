@@ -522,6 +522,9 @@
       refs.btnTheme.setAttribute('aria-label', s.theme === 'light' ? '切换到深色主题' : '切换到浅色主题');
       refs.btnTheme.title = refs.btnTheme.getAttribute('aria-label');
     }
+    if (refs.btnAbout) {
+      refs.btnAbout.innerHTML = icon('help', 18);
+    }
     if (refs.btnSound) {
       refs.btnSound.innerHTML = icon(s.sound ? 'volume' : 'volumeOff', 18);
       refs.btnSound.setAttribute('aria-pressed', String(!!s.sound));
@@ -1168,7 +1171,10 @@
         '<p>不同打字工具对错误、回退、标点的处理各不相同，得出的 WPM 不可直接横向比较。本 App 的口径以上述规则为准。</p></div>' +
         '<div class="about-block"><h3>中文练习为什么没有 WPM</h3>' +
         '<p>中文通过输入法上屏，字符与词的关系和英文完全不同，把中文字符数换算成 WPM 会得出没有意义的大数字。' +
-        '因此中文练习只报「汉字/分钟」与「准确率」，绝不进入英文 WPM 统计。</p></div>',
+        '因此中文练习只报「汉字/分钟」与「准确率」，绝不进入英文 WPM 统计。</p></div>' +
+        '<div class="about-block"><h3>作者与素材署名</h3>' +
+        '<p>应用作者：xiaole1173（© 2026 xiaole1173）。</p>' +
+        '<p>中文练习小说《器魂？抱歉，我觉醒的是无限兵器！》作者：影之风（© 2026 影之风）。</p></div>',
       actions: [{ label: '知道了', cls: 'btn-primary' }]
     });
   }
