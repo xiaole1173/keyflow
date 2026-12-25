@@ -613,7 +613,6 @@
       '<div class="panel-block">' +
       '<div class="block-title">故事任务线 · 中文练习</div>' +
       '<p class="hint">指标：汉字/分钟 与 准确率。中文练习不计入 English WPM。</p>' +
-      '<p class="hint">中文素材：' + esc(novelMeta().title) + ' · 作者 ' + esc(novelMeta().author) + '（保留署名，仅用于中文练习）。</p>' +
       '<div class="story-progress">第 ' + (cur + 1) + ' 章 · 进度 ' + curDone + ' / ' + curTotal + ' 段</div>' +
       '<label class="field"><span class="field-label">选择章节</span><select id="sel-chapter">' + opts + '</select></label>' +
       '<div class="btn-row"><button class="btn btn-primary" id="btn-zh-start">练习本章下一段</button>' +
@@ -1018,7 +1017,6 @@
     }).join('');
     host.innerHTML = '<div class="panel-block"><div class="block-title">' + icon('book', 16) + ' 中文故事任务线（10 章逐章解锁）</div>' +
       '<p class="hint">中文进度独立存储，不与英文成绩混算。指标为汉字/分钟与准确率。</p>' +
-      '<p class="hint">素材：' + esc(novelMeta().title) + ' · 作者 ' + esc(novelMeta().author) + '（保留署名，仅用于中文练习）。</p>' +
       '<ul class="chapter-list">' + list + '</ul>' +
       (st.best ? '<p class="hint">最好成绩：' + st.best.hanziPerMinute + ' 汉字/分钟（' + esc(st.best.chapterTitle || '') + '）</p>' : '') +
       '</div>';
@@ -1146,12 +1144,6 @@
     toast(res.message || '导出失败');
   }
 
-  // 中文素材的署名信息（影之风 仅为小说作者；App 作者为 xiaole1173）
-  function novelMeta() {
-    var m = (KeyFlow.NOVEL && KeyFlow.NOVEL.meta) || {};
-    return { title: m.title || '《器魂？抱歉，我觉醒的是无限兵器！》', author: m.author || '影之风' };
-  }
-
   // ---------- 关于 WPM 面板 ----------
   function showAboutWpm() {
     openModal({
@@ -1176,10 +1168,7 @@
         '<p>不同打字工具对错误、回退、标点的处理各不相同，得出的 WPM 不可直接横向比较。本 App 的口径以上述规则为准。</p></div>' +
         '<div class="about-block"><h3>中文练习为什么没有 WPM</h3>' +
         '<p>中文通过输入法上屏，字符与词的关系和英文完全不同，把中文字符数换算成 WPM 会得出没有意义的大数字。' +
-        '因此中文练习只报「汉字/分钟」与「准确率」，绝不进入英文 WPM 统计。</p></div>' +
-        '<div class="about-block"><h3>作者与素材署名</h3>' +
-        '<p>KeyFlow 键流 · 英文打字训练 Web App，作者 <strong>xiaole1173</strong>（<a href="https://github.com/xiaole1173" target="_blank" rel="noopener noreferrer">GitHub</a>）。© 2026 xiaole1173，保留所有权利。</p>' +
-        '<p>中文练习素材：' + esc(novelMeta().title) + ' © 2026 ' + esc(novelMeta().author) + '（原创中文小说，经作者许可随本项目展示，保留署名）。</p></div>',
+        '因此中文练习只报「汉字/分钟」与「准确率」，绝不进入英文 WPM 统计。</p></div>',
       actions: [{ label: '知道了', cls: 'btn-primary' }]
     });
   }

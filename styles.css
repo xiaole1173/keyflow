@@ -123,17 +123,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text strong { font-size: 18px; letter-spacing: 0.4px; }
 .brand-text em { font-style: normal; font-size: 12px; color: var(--text-mute); }
-.brand-by {
-  display: inline-flex; align-items: baseline; gap: 4px;
-  margin-left: 2px; padding: 3px 10px;
-  border: 1px solid var(--border); border-radius: 999px;
-  color: var(--text-mute); font-size: 11.5px; line-height: 1.4;
-  text-decoration: none; white-space: nowrap;
-  transition: color 0.16s ease, border-color 0.16s ease;
-}
-.brand-by strong { color: var(--text-dim); font-weight: 600; letter-spacing: 0.01em; }
-.brand-by:hover { color: var(--text-dim); border-color: var(--border-strong); }
-.brand-by:hover strong { color: var(--accent); }
 .mode-switch {
   display: inline-flex; gap: 4px; padding: 4px;
   background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px;
