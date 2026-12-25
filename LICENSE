@@ -1,0 +1,15 @@
+KeyFlow 键流 · 英文打字训练 Web App
+
+Copyright (c) 2026 影之风（笔名，GitHub: xiaole1173）
+All rights reserved. 保留所有权利。
+
+1. 本项目（包含 HTML / CSS / JavaScript 源码、界面设计与文档）的著作权归作者「影之风」所有。
+2. 本项目公开发布的目的，是作为作者的作品集与课程作业展示；未授予任何形式的再分发、
+   二次发布、商用或演绎许可。如需使用，请先取得作者书面许可。
+3. 中文练习素材（assets/novel.json、js/novel-data.js 中的小说正文）为作者的原创文学作品，
+   著作权归作者所有，随本项目一同展示，保留署名。
+4. 英文练习文本为本项目原创或使用公共知识的通用英语常用词，不含第三方受版权保护的原文。
+5. 页面内所有图标为内联 SVG 原创绘制；节拍音与提示音由 Web Audio 现场合成，
+   不含任何第三方字体、图片、音频或框架资源。
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

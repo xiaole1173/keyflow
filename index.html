@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-skin="0">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>KeyFlow 键流 · 英文打字训练（含独立中文练习）</title>
+<!-- 零构建 / 零网络请求：全部资源为本地文件，双击本文件即可运行（file:// 下同样可用） -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18M3 12h12M3 18h7"/><path d="M18 14l3 3-3 3"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>KeyFlow</strong><em>键流 · 打字训练</em></span>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="练习模式">
+      <button class="mode-btn is-active" id="mode-en" data-mode="en" role="tab" aria-selected="true">English</button>
+      <button class="mode-btn" id="mode-zh" data-mode="zh" role="tab" aria-selected="false">中文练习</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-about" aria-label="关于 WPM 与计算口径" title="关于 WPM 与计算口径"></button>
+      <button class="icon-btn" id="btn-theme" aria-label="切换主题"></button>
+      <button class="icon-btn" id="btn-sound" aria-label="音效开关" aria-pressed="true"></button>
+      <button class="icon-btn" id="btn-keyboard-show" aria-label="虚拟键盘开关" aria-pressed="true"></button>
+    </div>
+  </header>
+
+  <div class="storage-warning" id="storage-warning" hidden>
+    浏览器禁用了本地存储（隐私模式或策略限制）：本次成绩不会被保存，其它功能仍可使用。
+  </div>
+
+  <section class="metrics" id="metrics" aria-label="实时指标">
+    <div class="card card-primary">
+      <div class="card-label" id="metric-primary-label">WPM</div>
+      <div class="card-value" id="metric-primary">0</div>
+      <div class="card-note" id="metric-primary-note">WPM = (正确字符数 ÷ 5) ÷ 已用分钟</div>
+    </div>
+    <div class="card">
+      <div class="card-label">准确率</div>
+      <div class="card-value small" id="metric-accuracy">100.0%</div>
+      <div class="card-note" id="metric-accuracy-note">正确第一次击键 ÷ 总击键</div>
+    </div>
+    <div class="card">
+      <div class="card-label">正确 / 总字符</div>
+      <div class="card-value small" id="metric-chars">0 / 0</div>
+      <div class="card-note" id="metric-chars-note">含空格与标点</div>
+    </div>
+    <div class="card">
+      <div class="card-label">错误</div>
+      <div class="card-value small" id="metric-errors">0</div>
+      <div class="card-note" id="metric-errors-note">错误字符 0 · 错误击键 0</div>
+    </div>
+    <div class="card">
+      <div class="card-label">回退 / 修正</div>
+      <div class="card-value small" id="metric-backspace">0 / 0</div>
+      <div class="card-note" id="metric-backspace-note">回退不计入 WPM</div>
+    </div>
+    <div class="card">
+      <div class="card-label">已用时间</div>
+      <div class="card-value small" id="metric-time">00:00</div>
+      <div class="card-note" id="metric-time-note">CPM 0 · 字符/分钟</div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="panel practice-panel" aria-label="练习区">
+      <div class="practice-head">
+        <div class="practice-title-wrap">
+          <div class="practice-title" id="practice-title">课程 L01</div>
+          <div class="practice-sub" id="practice-sub"></div>
+        </div>
+        <div class="practice-actions">
+          <button class="btn btn-primary" id="btn-start">开始</button>
+          <button class="btn" id="btn-pause">暂停</button>
+          <button class="btn" id="btn-restart">重开</button>
+          <button class="btn" id="btn-finish">完成本段</button>
+        </div>
+      </div>
+
+      <div class="zh-notice" id="zh-notice" hidden>中文练习不计入 English WPM。中文速度以汉字/分钟显示。</div>
+
+      <div class="banner" id="status-banner" data-status="idle">按任意字符键开始，或点击「开始」</div>
+
+      <div class="text-view" id="text-view" tabindex="0" role="group" aria-label="练习文本（只读展示）"></div>
+
+      <input id="ime-input" class="ime-input" type="text" aria-label="中文输入法的输入框（中文模式专用）"
+             placeholder="中文输入框：保持这个框聚焦，用系统输入法输入；不要点到别处"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" hidden>
+
+      <div class="practice-foot">
+        <span class="combo-badge" id="combo-badge">连击 0 ×1</span>
+        <span class="rhythm-badge" id="rhythm-badge" hidden>节拍 --</span>
+        <span class="survival-badge" id="survival-badge" hidden>生存</span>
+        <span class="shortcut-hint">Esc 暂停/继续 · Tab 跳过当前词 · Ctrl+R 重开本局 · Ctrl+Enter 完成本段</span>
+      </div>
+    </section>
+
+    <aside class="panel side-panel" aria-label="练习设置与统计">
+      <nav class="tabs" role="tablist" aria-label="侧边面板">
+        <button class="tab is-active" data-tab="practice" role="tab" aria-selected="true">练习</button>
+        <button class="tab" data-tab="stats" role="tab" aria-selected="false">统计</button>
+        <button class="tab" data-tab="weak" role="tab" aria-selected="false">我的弱点</button>
+        <button class="tab" data-tab="badges" role="tab" aria-selected="false">徽章</button>
+        <button class="tab" data-tab="story" role="tab" aria-selected="false">故事进度</button>
+      </nav>
+      <div class="tab-panels">
+        <div class="tab-panel is-active" data-panel="practice" id="panel-practice"></div>
+        <div class="tab-panel" data-panel="stats" id="panel-stats"></div>
+        <div class="tab-panel" data-panel="weak" id="panel-weak"></div>
+        <div class="tab-panel" data-panel="badges" id="panel-badges"></div>
+        <div class="tab-panel" data-panel="story" id="panel-story"></div>
+      </div>
+      <div class="side-foot">
+        <button class="btn btn-danger btn-small" id="btn-clear">清空全部数据</button>
+      </div>
+    </aside>
+  </main>
+
+  <section class="panel keyboard-panel" id="keyboard-panel" aria-label="虚拟键盘">
+    <div class="keyboard-head">
+      <span class="block-title">虚拟键盘 · 手指分区</span>
+      <span class="finger-legend" id="finger-legend"></span>
+      <label class="switch"><input type="checkbox" id="finger-hints" checked> 显示手指示意</label>
+    </div>
+    <div class="keyboard" id="keyboard"></div>
+  </section>
+
+  <footer class="footbar">
+    <span>KeyFlow v1.1 · 零构建多文件项目 · 零网络请求 · 全部资源为本地文件 · © 2026 影之风</span>
+    <span id="level-indicator">Lv.1 · 0 XP</span>
+  </footer>
+</div>
+
+<div class="modal-root" id="modal-root" hidden></div>
+<div class="toast-root" id="toast-root" aria-live="polite"></div>
+<div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+
+<noscript><p style="padding:20px">KeyFlow 需要启用 JavaScript 才能运行。</p></noscript>
+
+<!-- 普通 script 标签按依赖顺序加载（无 ES Module，file:// 下可直接运行） -->
+<script src="js/novel-data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/wpm.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/adaptive.js"></script>
+<script src="js/gamify.js"></script>
+<script src="js/chinese.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/export.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/core.js"></script>
+</body>
+</html>
